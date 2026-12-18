@@ -207,7 +207,7 @@ void benchmarkGraph(const string& label, const vector<vector<int>>& graph, int e
 }
 
 TEST_CASE("Dijkstra performance", "[benchmark]") {
-    for (int nodeCount : {100, 200}) {
+    for (int nodeCount : {100, 200, 400}) {
         vector<vector<int>> sparseGraph(nodeCount, vector<int>(nodeCount, 0));
         for (int node = 0; node < nodeCount - 1; ++node)
             sparseGraph[node][node + 1] = 1;
