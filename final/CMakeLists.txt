@@ -9,9 +9,11 @@ add_executable(final
         main.cpp
         FrequencyTracker.cpp
         FrequencyNode.cpp
+        FrequencyDataset.cpp
         AVLFrequencyTracker.cpp
         SplayFrequencyTracker.cpp
 )
 
-target_compile_definitions(final PRIVATE CATCH_CONFIG_ENABLE_BENCHMARKING)
+get_target_property(CATCH2_INCLUDE_DIRS Catch2::Catch2 INTERFACE_INCLUDE_DIRECTORIES)
+target_include_directories(final BEFORE PRIVATE ${CATCH2_INCLUDE_DIRS})
 target_link_libraries(final PRIVATE Catch2::Catch2WithMain)

@@ -38,7 +38,15 @@ double FrequencyNode::calculateScore() {
     double distanceInWidths = nearestMainsDistance / 1.5;
     double mainsDiscountDb = -12.0 * std::exp(-0.5 * distanceInWidths * distanceInWidths);
     double adjustmentFactor = std::pow(10.0, (entry.adjustmentDb + mainsDiscountDb) / 10.0);
-    return std::abs(entry.shiftHz * adjustmentFactor);
+    double score = std::abs(entry.shiftHz * adjustmentFactor);
+
+    if ((entry.frequencyHz >= 23.0 && entry.frequencyHz <= 26.0) ||
+        (entry.frequencyHz >= 52.0 && entry.frequencyHz <= 54.0) ||
+        (entry.frequencyHz >= 86.0 && entry.frequencyHz <= 88.0) ||
+        (entry.frequencyHz >= 130.0 && entry.frequencyHz <= 134.0))
+        score += 5.0;
+
+    return score;
 }
 
 int FrequencyNode::compareTo(FrequencyNode *other) {
